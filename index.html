@@ -1,116 +1,74 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shiv CSC Jan Seva Kendra</title>
-
+<title>Shiv Gaming Hub</title>
 <style>
-body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    background:#f4f4f4;
-}
-
-header{
-    background:linear-gradient(90deg,#ff9933,#ffffff,#138808);
-    text-align:center;
-    padding:30px;
-}
-
-.logo{
-    font-size:60px;
-    font-weight:bold;
-    color:#0056b3;
-}
-
-h1{
-    margin:10px 0;
-}
-
-.tagline{
-    font-size:18px;
-}
-
-.container{
-    width:90%;
-    max-width:1000px;
-    margin:auto;
-    padding:20px;
-}
-
-.card{
-    background:white;
-    padding:20px;
-    margin:15px 0;
-    border-radius:10px;
-    box-shadow:0 2px 8px rgba(0,0,0,0.1);
-}
-
-ul{
-    line-height:2;
-}
-
-.whatsapp{
-    display:inline-block;
-    background:#25D366;
-    color:white;
-    text-decoration:none;
-    padding:12px 20px;
-    border-radius:5px;
-    font-weight:bold;
-}
-
-footer{
-    background:#222;
-    color:white;
-    text-align:center;
-    padding:15px;
-}
+body{font-family:Arial,sans-serif;background:#111;color:white;text-align:center;margin:0}
+header{background:#222;padding:20px}
+.logo{font-size:32px;color:gold;font-weight:bold}
+.card{background:#222;max-width:600px;margin:20px auto;padding:20px;border-radius:12px}
+input,button{padding:10px;margin:8px}
+.game{display:none}
 </style>
-
 </head>
 <body>
 
 <header>
-<div class="logo">CSC</div>
-<h1>Shiv CSC Jan Seva Kendra</h1>
-<p class="tagline">Sabhi Online Sevaen Ek Hi Sthan Par</p>
+<div class="logo">SHIV GAMING HUB</div>
 </header>
 
-<div class="container">
-
 <div class="card">
-<h2>Hamari Sevaen</h2>
-<ul>
-<li>PAN Card Apply</li>
-<li>Ayushman Card</li>
-<li>ABHA Card</li>
-<li>E-Shram Card</li>
-<li>Voter ID Services</li>
-<li>Online Form Filling</li>
-<li>Railway Ticket Booking</li>
-<li>Government Yojana Registration</li>
-</ul>
+<h2>Register</h2>
+<input id="mobile" placeholder="Mobile Number">
+<button onclick="registerUser()">Register</button>
+<p id="msg"></p>
 </div>
 
-<div class="card">
-<h2>Sampark Karein</h2>
-<p><b>Naam:</b> Shiv Kumar Sahani</p>
-<p><b>Mobile:</b> 8604158934</p>
-<p><b>Pata:</b> Gorakhpur, Uttar Pradesh</p>
-
-<a class="whatsapp"
-href="https://wa.me/918604158934">
-WhatsApp Par Sampark Karein
-</a>
+<div id="menu" class="card game">
+<h2>Game Menu</h2>
+<button onclick="showGame('spin')">Lucky Spin</button>
+<button onclick="showGame('quiz')">Quiz</button>
 </div>
 
+<div id="spin" class="card game">
+<h2>Lucky Spin</h2>
+<p>Coins: <span id="coins">100</span></p>
+<button onclick="spin()">SPIN</button>
+<p id="result"></p>
 </div>
 
-<footer>
-© 2026 Shiv CSC Jan Seva Kendra
-</footer>
+<div id="quiz" class="card game">
+<h2>Quiz</h2>
+<p>India ki rajdhani kya hai?</p>
+<button onclick="alert('Sahi jawab!')">New Delhi</button>
+</div>
+
+<script>
+function registerUser(){
+ let m=document.getElementById('mobile').value;
+ if(m.length<10){
+   alert('Valid mobile number dalo');
+   return;
+ }
+ document.getElementById('msg').innerText='Registration Successful!';
+ document.getElementById('menu').style.display='block';
+}
+
+function showGame(id){
+ document.getElementById('spin').style.display='none';
+ document.getElementById('quiz').style.display='none';
+ document.getElementById(id).style.display='block';
+}
+
+function spin(){
+ let win=Math.floor(Math.random()*51);
+ let c=document.getElementById('coins');
+ c.innerText=parseInt(c.innerText)+win;
+ document.getElementById('result').innerText='You won '+win+' coins!';
+}
+</script>
 
 </body>
 </html>
